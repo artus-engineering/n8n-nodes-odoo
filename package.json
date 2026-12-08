@@ -1,6 +1,6 @@
 {
     "name": "@artus-engineering/n8n-nodes-odoo",
-    "version": "0.1.4",
+    "version": "1.0.3",
     "packageManager": "pnpm@12.26.0",
     "description": "n8n community node for the Odoo JSON-2 API with outage recovery, controlled retries and a separate log output.",
     "license": "MIT",
