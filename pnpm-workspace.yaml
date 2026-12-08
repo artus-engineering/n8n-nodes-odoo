@@ -9,36 +9,49 @@ allowBuilds:
     ssh2: false
     unrs-resolver: false
 minimumReleaseAgeExclude:
-    - "@biomejs/biome@2.6.9"
-    - "@biomejs/cli-android-arm64@2.6.9"
-    - "@biomejs/cli-android-x64@2.6.9"
-    - "@biomejs/cli-darwin-arm64@2.6.9"
-    - "@biomejs/cli-darwin-x64@2.6.9"
-    - "@biomejs/cli-linux-arm64-musl@2.6.9"
-    - "@biomejs/cli-linux-arm64@2.6.9"
-    - "@biomejs/cli-linux-x64-musl@2.6.9"
-    - "@biomejs/cli-linux-x64@2.6.9"
-    - "@biomejs/cli-win32-arm64@2.6.9"
-    - "@biomejs/cli-win32-x64@2.6.9"
-    - "@n8n/ai-node-sdk@0.38.5 || 0.39.9"
-    - "@n8n/ai-utilities@0.41.5 || 0.42.9"
-    - "@n8n/api-types@1.48.5 || 1.49.8"
-    - "@n8n/backend-common@1.48.5 || 1.49.9"
-    - "@n8n/backend-network@1.22.5 || 1.23.9"
-    - "@n8n/decorators@1.48.5 || 1.49.8"
+    - "@biomejs/biome@2.6.10"
+    - "@biomejs/cli-android-arm64@2.6.10"
+    - "@biomejs/cli-android-x64@2.6.10"
+    - "@biomejs/cli-darwin-arm64@2.6.10"
+    - "@biomejs/cli-darwin-x64@2.6.10"
+    - "@biomejs/cli-linux-arm64-musl@2.6.10"
+    - "@biomejs/cli-linux-arm64@2.6.10"
+    - "@biomejs/cli-linux-x64-musl@2.6.10"
+    - "@biomejs/cli-linux-x64@2.6.10"
+    - "@biomejs/cli-win32-arm64@2.6.10"
+    - "@biomejs/cli-win32-x64@2.6.10"
+    - "@n8n/ai-node-sdk@0.38.5 || 0.39.9 || 1.4.4"
+    - "@n8n/ai-utilities@0.41.5 || 0.42.9 || 1.4.4"
+    - "@n8n/api-types@1.48.5 || 1.49.8 || 2.4.3"
+    - "@n8n/backend-common@1.48.5 || 1.49.9 || 2.4.3"
+    - "@n8n/backend-network@1.22.5 || 1.23.9 || 2.4.4"
+    - "@n8n/decorators@1.48.5 || 1.49.8 || 2.4.3"
     - "@n8n/eslint-plugin-community-nodes@0.40.1"
-    - "@n8n/expression-runtime@0.39.4 || 0.40.7"
-    - "@n8n/inbound-auth@0.7.4 || 0.8.7"
-    - "@n8n/node-cli@0.58.9"
+    - "@n8n/expression-runtime@0.39.4 || 0.40.7 || 1.4.3"
+    - "@n8n/inbound-auth@0.7.4 || 0.8.7 || 1.4.3"
+    - "@n8n/node-cli@0.58.9 || 1.4.4"
     - "@n8n/permissions@0.84.1"
     - "@n8n/utils@1.55.1"
-    - n8n-workflow@2.48.4 || 2.49.7
+    - n8n-workflow@2.48.4 || 2.49.7 || 3.4.3
+    - lefthook-android-arm64@2.3.2
+    - lefthook-darwin-arm64@2.3.2
+    - lefthook-darwin-x64@2.3.2
+    - lefthook-freebsd-arm64@2.3.2
+    - lefthook-freebsd-x64@2.3.2
+    - lefthook-linux-arm64@2.3.2
+    - lefthook-linux-x64@2.3.2
+    - lefthook-openbsd-arm64@2.3.2
+    - lefthook-openbsd-x64@2.3.2
+    - lefthook-windows-arm64@2.3.2
+    - lefthook-windows-x64@2.3.2
+    - lefthook@2.3.2
+    - "@n8n/config@3.4.3"
+    - minimatch@11.0.11
 overrides:
     handlebars@>=3.0.0 <=4.7.9: ^4.7.10 # transitive via n8n toolchain; floor for prototype pollution advisories
     qs@>=2.2.5 <6.16.1: ^6.16.1 # CVE-2025-15284; remove when parent packages depend on >=6.16.1
-    stream-json@<3.6.0: ^3.6.0 # floor outdated transitive copies from n8n tooling
     uuid@<11.1.1: ^11.1.1 # security floor for older uuid copies in n8n deps
-    minimatch@>=7.0.0 <11.0.1: ^11.0.9 # ReDoS advisories on minimatch <11.0.9
+    minimatch@>=7.0.0 <11.0.10: ^11.0.11 # ReDoS + GHSA-3924-r96c-gp9w floors on minimatch <11.0.10
     glob@>=9.0.0 <=14.0.1: ^14.0.2 # glob CLI injection / CVE floors on older majors
     follow-redirects@>=1.16.0 <=1.16.1: ^1.16.2 # GHSA-5gf5-8258-pgqv
     tmp@<0.2.6: ^0.2.7 # GHSA-ph9p-34f9-6g65 via @n8n/scan-community-package>tmp; verified needed 2026-11-23
