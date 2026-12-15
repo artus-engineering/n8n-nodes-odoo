@@ -6,8 +6,9 @@ holds:
       reason: >-
           TypeScript 7.0.2 passes build, typecheck, and tests but n8n-node lint still
           fails: @typescript-eslint/typescript-estree@8.70.0 throws TypeError (reading
-          'Cjs') when resolved against typescript@7.0.2 (with eslint 10.15.0).
+          'Cjs') when resolved against typescript@7.0.2 (@n8n/node-cli@1.5.5, eslint
+          10.17.0).
       source: automation
       since: 2026-11-16
-      last_checked: 2026-12-08
+      last_checked: 2026-12-15
       migration_pr: null
