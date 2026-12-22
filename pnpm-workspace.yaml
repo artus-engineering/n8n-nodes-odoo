@@ -29,22 +29,23 @@ minimumReleaseAgeExclude:
     - "@n8n/eslint-plugin-community-nodes@0.40.1"
     - "@n8n/expression-runtime@0.39.4 || 0.40.7 || 1.4.3"
     - "@n8n/inbound-auth@0.7.4 || 0.8.7 || 1.4.3"
-    - "@n8n/node-cli@0.58.9 || 1.4.4 || 1.5.5"
+    - "@n8n/node-cli@0.58.9 || 1.4.4 || 1.5.5 || 1.6.5"
+    - "@n8n/scan-community-package@1.6.1 || 1.7.2"
     - "@n8n/permissions@0.84.1"
     - "@n8n/utils@1.55.1"
-    - n8n-workflow@2.48.4 || 2.49.7 || 3.4.3 || 3.5.3
-    - lefthook-android-arm64@2.3.2
-    - lefthook-darwin-arm64@2.3.2
-    - lefthook-darwin-x64@2.3.2
-    - lefthook-freebsd-arm64@2.3.2
-    - lefthook-freebsd-x64@2.3.2
-    - lefthook-linux-arm64@2.3.2
-    - lefthook-linux-x64@2.3.2
-    - lefthook-openbsd-arm64@2.3.2
-    - lefthook-openbsd-x64@2.3.2
-    - lefthook-windows-arm64@2.3.2
-    - lefthook-windows-x64@2.3.2
-    - lefthook@2.3.2
+    - n8n-workflow@2.48.4 || 2.49.7 || 3.4.3 || 3.5.3 || 3.6.2
+    - lefthook-android-arm64@2.3.3
+    - lefthook-darwin-arm64@2.3.3
+    - lefthook-darwin-x64@2.3.3
+    - lefthook-freebsd-arm64@2.3.3
+    - lefthook-freebsd-x64@2.3.3
+    - lefthook-linux-arm64@2.3.3
+    - lefthook-linux-x64@2.3.3
+    - lefthook-openbsd-arm64@2.3.3
+    - lefthook-openbsd-x64@2.3.3
+    - lefthook-windows-arm64@2.3.3
+    - lefthook-windows-x64@2.3.3
+    - lefthook@2.3.3
     - "@n8n/config@3.4.3"
     - minimatch@11.0.11
 overrides:
@@ -53,7 +54,7 @@ overrides:
     uuid@<11.1.1: ^11.1.1 # security floor for older uuid copies in n8n deps
     minimatch@>=7.0.0 <11.0.10: ^11.0.11 # ReDoS + GHSA-3924-r96c-gp9w floors on minimatch <11.0.10
     glob@>=9.0.0 <=14.0.1: ^14.0.2 # glob CLI injection / CVE floors on older majors
-    follow-redirects@>=1.16.0 <=1.16.1: ^1.16.2 # GHSA-5gf5-8258-pgqv
     tmp@<0.2.6: ^0.2.7 # GHSA-ph9p-34f9-6g65 via @n8n/scan-community-package>tmp; verified needed 2026-11-23
     css-what@>=3.0.0 <8.1.0: ^8.1.0 # GHSA-4x64-245j-54h4 / GHSA-2xp8-p559-r942 / GHSA-9j36-46c5-8qff via n8n eslint-plugin>css-select
     stream-json@<3.6.0: ^3.6.0 # GHSA-528h-pc64-c93x / GHSA-hqr4-qq8f-hg3x / GHSA-mjw6-4jj6-33hc via @n8n/node-cli>@n8n/backend-common
+    semver@>=7.0.0 <7.8.6: ^7.8.6 # GHSA-rfgr-cjwv-66j6 via @n8n/utils; remove when parent depends on >=7.8.6
