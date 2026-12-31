@@ -262,25 +262,26 @@ async function waitForRecovery(
         // The last sleep ends at the deadline; its health check still counts, even if the request returns late.
         const healthy = await deps.isHealthy()
         if (deps.isCancelled()) continue
-        if (healthy) {
-            outages.delete(target.odooUrl)
-            await deps.log({
-                ...base,
-                level: 'info',
-                event: 'recovered',
-                message: `Odoo recovered after ${minutesBetween(waitingSince, deps.now())} min; retrying ${label}`
-            })
-            return undefined
+        if (!healthy) {
+            if (deps.now() - lastLog >= settings.waitingLogIntervalMs) {
+                lastLog = deps.now()
+                await deps.log({
+                    ...base,
+                    level: 'warn',
+                    event: 'waiting',
+                    message: `Odoo has been unavailable for ${minutesBetween(waitingSince, deps.now())} min; ${label} is still waiting`
+                })
+            }
+            continue
         }
-        if (deps.now() - lastLog >= settings.waitingLogIntervalMs) {
-            lastLog = deps.now()
-            await deps.log({
-                ...base,
-                level: 'warn',
-                event: 'waiting',
-                message: `Odoo has been unavailable for ${minutesBetween(waitingSince, deps.now())} min; ${label} is still waiting`
-            })
-        }
+        outages.delete(target.odooUrl)
+        await deps.log({
+            ...base,
+            level: 'info',
+            event: 'recovered',
+            message: `Odoo recovered after ${minutesBetween(waitingSince, deps.now())} min; retrying ${label}`
+        })
+        return undefined
     }
 }
 
@@ -400,4 +401,9 @@ export function parseBody(raw: unknown, node: INode, itemIndex: number): IDataOb
         throw new NodeOperationError(node, 'Body must be a JSON object', { itemIndex })
     }
     return value as IDataObject
+}
+
+/** Runs the task for one item after the other, never two at once, and stops at the first error. */
+export async function forEachInOrder<T>(items: Iterable<T>, task: (item: T) => Promise<void>): Promise<void> {
+    await Array.from(items).reduce((previous, item) => previous.then(() => task(item)), Promise.resolve())
 }
