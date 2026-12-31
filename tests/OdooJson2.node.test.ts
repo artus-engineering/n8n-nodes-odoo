@@ -1,5 +1,5 @@
 import type { IExecuteFunctions, INode } from 'n8n-workflow'
-import { NodeApiError, NodeOperationError } from 'n8n-workflow'
+import { NodeApiError, NodeOperationError, sleep } from 'n8n-workflow'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { OdooJson2 } from '../nodes/OdooJson2/OdooJson2.node'
 import codex from '../nodes/OdooJson2/OdooJson2.node.json'
@@ -128,6 +128,48 @@ describe('OdooJson2 node', () => {
             { json: { id: 1 }, pairedItem: { item: 0 } },
             { json: { id: 3 }, pairedItem: { item: 2 } }
         ])
+    })
+
+    it('processes the items one after the other and carries on after an invalid one', async () => {
+        const steps: string[] = []
+        const odoo = async (options?: Record<string, unknown>) => {
+            const id = (options?.body as { id: number } | undefined)?.id
+            steps.push(`start ${id}`)
+            await sleep(id === 1 ? 20 : 0)
+            steps.push(`end ${id}`)
+            return { statusCode: 200, body: { id } }
+        }
+        const { context } = stub({
+            odoo,
+            items: 3,
+            continueOnFail: true,
+            params: [{ body: { id: 1 } }, { body: '{' }, { body: { id: 3 } }]
+        })
+        const [out] = await new OdooJson2().execute.call(context)
+
+        expect(steps).toEqual(['start 1', 'end 1', 'start 3', 'end 3'])
+        expect(out).toEqual([
+            { json: { id: 1 }, pairedItem: { item: 0 } },
+            {
+                json: { error: expect.objectContaining({ message: 'Body is not valid JSON' }) },
+                pairedItem: { item: 1 }
+            },
+            { json: { id: 3 }, pairedItem: { item: 2 } }
+        ])
+    })
+
+    it('stops at the first failed item without continueOnFail', async () => {
+        const odoo = vi
+            .fn()
+            .mockResolvedValueOnce({ statusCode: 200, body: [] })
+            .mockResolvedValueOnce({ statusCode: 422, body: { message: 'Name fehlt' } })
+        const { context } = stub({ odoo, items: 3 })
+
+        await expect(new OdooJson2().execute.call(context)).rejects.toMatchObject({
+            constructor: NodeApiError,
+            context: { itemIndex: 1 }
+        })
+        expect(odoo).toHaveBeenCalledTimes(2)
     })
 
     it('returns large record sets without exceeding the JavaScript argument limit', async () => {

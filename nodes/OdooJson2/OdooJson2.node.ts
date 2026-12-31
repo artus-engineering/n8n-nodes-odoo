@@ -13,6 +13,7 @@ import {
     sleep
 } from 'n8n-workflow'
 import {
+    forEachInOrder,
     isRetryable,
     type LogEvent,
     normalizeOdooUrl,
@@ -253,7 +254,7 @@ export class OdooJson2 implements INodeType {
         const credentials = await this.getCredentials('odooJson2Api')
         const node = this.getNode()
 
-        for (let itemIndex = 0; itemIndex < items.length; itemIndex++) {
+        await forEachInOrder(items.keys(), async itemIndex => {
             const model = String(this.getNodeParameter('model', itemIndex, '')).trim()
             const method = String(this.getNodeParameter('method', itemIndex, '')).trim()
             try {
@@ -265,13 +266,13 @@ export class OdooJson2 implements INodeType {
                         json: { error: { message: (error as Error).message, model, methode: method } },
                         pairedItem: { item: itemIndex }
                     })
-                    continue
+                    return
                 }
                 throw error instanceof NodeApiError || error instanceof NodeOperationError
                     ? error
                     : new NodeOperationError(node, error as Error, { itemIndex })
             }
-        }
+        })
 
         return [returnData, logData]
     }
